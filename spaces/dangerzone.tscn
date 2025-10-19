@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dthyncc3spfks"]
+
+[ext_resource type="Script" uid="uid://d000x4b6xlry" path="res://scripts/dangerzone.gd" id="1_gg0kk"]
+[ext_resource type="Texture2D" uid="uid://dwhmchoah7jnj" path="res://assets/b870e7d7feff5b2d9c7d04580efe8aa2.jpg" id="2_yd4ve"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rpdqf"]
+
+[node name="Dangerzone" type="Area2D"]
+script = ExtResource("1_gg0kk")
+shape = SubResource("WorldBoundaryShape2D_rpdqf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+shape = SubResource("WorldBoundaryShape2D_rpdqf")
+
+[node name="B870e7d7Feff5b2d9c7d04580Efe8Aa2" type="Sprite2D" parent="."]
+position = Vector2(860, 567)
+scale = Vector2(2.2800002, 2.2800002)
+texture = ExtResource("2_yd4ve")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
